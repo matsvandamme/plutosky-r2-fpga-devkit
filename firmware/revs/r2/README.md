@@ -10,6 +10,7 @@ is added, and the merged list is applied in file-name order.
 | `0000-plutosky-r2-fpga-design.patch` | adds | turns the tree's R1 FPGA project into the R2's: part, pin constraints, Ethernet through the FPGA, the reference PLL. The `hdl/` part of the vendor's own R2 port |
 | `0006-tx-sample-nibble-to-gpio.patch` | `0006` | the same design change, with the R2's header balls (M19, M20, M21, M22) |
 | `0009-bitmap-flag-cdc-constraint-needs-from.patch` | `0009` | the same fix, against the R2's constraint file |
+| `0025-r2-reference-runs-free-without-10m-in.patch` | adds | the reference PLL's charge pump is in three-state, so the 40 MHz oscillator runs free; `LOCK_TO_10M = 1` on `ADF4001_init` locks it to `10M_IN` again. Measured on one R2 on 2026-12-03 |
 
 Every other patch in the series applies to the R2 unchanged. Only the `hdl/`
 hunks are applied, because the factory target builds only the FPGA

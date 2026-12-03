@@ -99,6 +99,16 @@ v0.2 or later; on v0.1, use Ethernet. Tested on an R2 with a Mac:
 **Fix.** None needed so far: on the test board the link worked at 1 Gbit/s
 regardless.
 
+### A carrier to or from another board wanders, or a constellation will not hold still
+
+**Symptom.** Between the R2 and any other radio the carrier moves by about half
+a ppm at kilohertz rates, with a jump every 22 ms: 1.3 kHz rms at 2.4 GHz. The
+R2 receiving its own transmitter shows nothing.
+
+**Cause.** The reference PLL is trying to lock to a 10 MHz signal that is not
+there. **Fix.** A design with patch `0025`, or a 10 MHz source on `10M_IN`:
+[the reference clock](reference-clock.md).
+
 ### Vivado prints its banner and then hangs
 
 **Seen** running Vivado in a container started from a script.

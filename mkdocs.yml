@@ -123,6 +123,7 @@ nav:
           - How it works: how-it-works.md
   - The PlutoSky R2:
       - What differs, and what is tested: plutosky-r2.md
+      - The reference clock: reference-clock.md
       # In a section of its own: directly under the tab, navigation.indexes
       # makes an index.md the tab's landing page and drops its title.
       - Hardware and I/O:

@@ -1,0 +1,42 @@
+The R2's 40 MHz reference runs free unless a 10 MHz source is used
+
+The FPGA programs the ADF4001 to lock the 40 MHz oscillator to 10M_IN (R = 1,
+N = 4) with the charge pump active. With nothing on that socket the loop has no
+reference and disturbs the oscillator: a carrier between an R1 and this R2 at
+2.4 GHz showed about 1.3 kHz rms of frequency noise in 0.1 ms steps, with jumps
+of 5 kHz every 22 ms. With the charge pump in three-state the oscillator runs
+free: 5 Hz rms, 0.16 ppm from the R1. Measured on one R2 on 2026-12-03, built
+with Vivado 2022.2 and booted. docs/reference-clock.md has the detail.
+
+LOCK_TO_10M = 1 on ADF4001_init restores the vendor's behaviour for use with a
+10 MHz reference. It is a build-time parameter; nothing switches it at run time.
+
+R2 only: the R1 has no ADF4001.
+
+diff --git a/hdl/projects/pluto/ADF4001_init.v b/hdl/projects/pluto/ADF4001_init.v
+--- a/hdl/projects/pluto/ADF4001_init.v
++++ b/hdl/projects/pluto/ADF4001_init.v
+@@ -1,6 +1,10 @@
+ module ADF4001_init#
+ (
+-    parameter SPI_CLK_FREQ_MHZ = 5 
++    parameter SPI_CLK_FREQ_MHZ = 5,
++    // 1: lock the 40 MHz oscillator to 10 MHz on the 10M_IN socket.
++    // 0: charge pump off (three-state), the oscillator runs free. With nothing
++    //    on 10M_IN a closed loop has no reference and disturbs the oscillator.
++    parameter LOCK_TO_10M = 0
+ )(
+ //system clock and reset
+ 	input 				clk,
+@@ -104,8 +108,9 @@
+     reg [23:0] ADF4001_lut_d;       //intermediate value
+     begin
+         case(index)
+-            8'd0:  ADF4001_lut_d = 24'h1F_8093;		
+-            8'd1:  ADF4001_lut_d = 24'h1F_8092;	 			
++            // initialisation and function latch; bit 8 is charge-pump three-state
++            8'd0:  ADF4001_lut_d = LOCK_TO_10M ? 24'h1F_8093 : 24'h1F_8193;
++            8'd1:  ADF4001_lut_d = LOCK_TO_10M ? 24'h1F_8092 : 24'h1F_8192;
+             8'd2:  ADF4001_lut_d = 24'h00_0004;                                          
+             8'd3:  ADF4001_lut_d = 24'h00_0401;	
+         endcase   

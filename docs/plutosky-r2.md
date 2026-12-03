@@ -47,7 +47,7 @@ v2.3 image, and checked against the vendor's
 | USB PHY reset | MIO 52 | MIO 46 |
 | LED | MIO 0 | MIO 7 |
 | `JP5` header | 2×10, `3V3_IO1`–`4` at **3.3 V** | 2×12, `EXT_IO` pairs at **1.8 V**, pin 1 is **5 V** |
-| Reference | free-running 40 MHz | 40 MHz locked to `10M_IN` by an ADF4001 the FPGA programs |
+| Reference | free-running 40 MHz | 40 MHz, free-running by default; an ADF4001 the FPGA programs can lock it to `10M_IN` (a build-time setting, patch `0025`). Releases up to v0.3 leave that PLL active and the reference disturbed: [the reference clock](reference-clock.md) |
 
 With an R1 image on an R2 the kernel log shows all three failures:
 

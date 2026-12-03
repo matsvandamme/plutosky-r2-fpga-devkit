@@ -21,7 +21,7 @@ comes from the vendor's schematic rather than from a bench:
 | How do I power it? | both USB-C sockets, as the [vendor's manual](https://blog.opensourcesdrlab.com/archives/plutosky-R2) says. [What was seen with one](../plutosky-r2.md#power-usb-and-the-vendors-manual) |
 | What voltage is the `JP5` header? | **1.8 V**, with **5 V on pin 1** and ground on pins 2, 22 and 24. From the schematic; not probed |
 | Which header pins does this firmware drive? | four, `sample_gpio0`–`3`, on pins 7, 9, 11 and 13. [The table](../plutosky-r2.md#the-sample-locked-gpio-pins-on-the-r2). Built into the design; not tested |
-| How does the 10 MHz input work? | an ADF4001 PLL, programmed by the FPGA, locks the 40 MHz reference to `10M_IN`. The design does what the vendor's does; nothing here reads the lock |
+| How does the 10 MHz input work? | an ADF4001 PLL, programmed by the FPGA, can lock the 40 MHz reference to `10M_IN`. From patch `0025` the design leaves the oscillator free-running, because with nothing on the socket the loop disturbs it; building with `LOCK_TO_10M = 1` restores the lock ([the reference clock](../reference-clock.md)). Nothing here reads the lock |
 | Where is the schematic? | [OpenSourceSDRLab/PlutoSky-R2](https://github.com/OpenSourceSDRLab/PlutoSky-R2), `hardware/PlutoSky-R2_Schematic.pdf` |
 | Where is the `BOOT` switch set? | SD: both sliders away from `ON`. QSPI, the factory firmware: `1 0` |
 
